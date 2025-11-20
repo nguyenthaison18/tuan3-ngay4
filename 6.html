@@ -1,10 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Title</title>
 </head>
 <body>
-$END$
+<h1>Máy tính</h1>
+<input id="ketqua" type="text">
+<br><br>
+<button type="button" style="width: 30px;" value="1" onclick="nhap(this)">1</button>
+<button type="button" style="width: 30px;" value="2" onclick="nhap(this)">2</button>
+<button type="button" style="width: 30px;" value="3" onclick="nhap(this)">3</button>
+<button type="button" style="width: 30px;" value="+" onclick="nhap(this)">+</button>
+<br>
+<button type="button" style="width: 30px;" value="4" onclick="nhap(this)">4</button>
+<button type="button" style="width: 30px;" value="5" onclick="nhap(this)">5</button>
+<button type="button" style="width: 30px;" value="6" onclick="nhap(this)">6</button>
+<button type="button" style="width: 30px;" value="-" onclick="nhap(this)">-</button>
+<br>
+<button type="button" style="width: 30px;" value="7" onclick="nhap(this)">7</button>
+<button type="button" style="width: 30px;" value="8" onclick="nhap(this)">8</button>
+<button type="button" style="width: 30px;" value="9" onclick="nhap(this)">9</button>
+<button type="button" style="width: 30px;" value="*" onclick="nhap(this)">*</button>
+<br>
+<button type="button" style="width: 30px;" value="xoa" onclick="xoa()">AC</button>
+<button type="button" style="width: 30px;" value="0" onclick="nhap(this)">0</button>
+<button type="button" style="width: 30px;" value="=" onclick="tinh()">=</button>
+<button type="button" style="width: 30px;" value="/" onclick="nhap(this)">/</button>
+<script>
+    function nhap(a) {
+        document.getElementById('ketqua').value += a.value;
+    }
+
+    function tinh() {
+        let b = document.getElementById('ketqua').value;
+        document.getElementById('ketqua').value = eval(b);
+    }
+
+    function xoa() {
+        document.getElementById('ketqua').value = " ";
+
+    }
+
+
+</script>
 </body>
 </html>

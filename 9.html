@@ -1,10 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Move Nobita</title>
 </head>
-<body>
-$END$
+
+<body onload="docReady()">
+
+<img id="nobita" src="https://upload.wikimedia.org/wikipedia/vi/2/2c/Nobita.png"
+     style="position:absolute; left:0; top:0;" height="130" width="100"/>
+
+<script>
+
+    // Hàm xử lý phím lên
+    function upArrowPressed() {
+        let element = document.getElementById("nobita");
+        element.style.top = parseInt(element.style.top) - 5 + "px";
+    }
+
+    // Phím xuống
+    function downArrowPressed() {
+        let element = document.getElementById("nobita");
+        element.style.top = parseInt(element.style.top) + 5 + "px";
+    }
+
+    // Trái
+    function leftArrowPressed() {
+        let element = document.getElementById("nobita");
+        element.style.left = parseInt(element.style.left) - 5 + "px";
+    }
+
+    // Phải
+    function rightArrowPressed() {
+        let element = document.getElementById("nobita");
+        element.style.left = parseInt(element.style.left) + 5 + "px";
+    }
+
+    // Hàm bắt phím
+    function moveSelection(evt) {
+        switch (evt.keyCode) {
+            case 37: // trái
+                leftArrowPressed();
+                break;
+
+            case 39: // phải
+                rightArrowPressed();
+                break;
+
+            case 38: // lên
+                upArrowPressed();
+                break;
+
+            case 40: // xuống
+                downArrowPressed();
+                break;
+        }
+    }
+
+    function docReady() {
+        window.addEventListener("keydown", moveSelection);
+    }
+
+</script>
+
 </body>
 </html>

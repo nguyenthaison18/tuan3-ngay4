@@ -1,10 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Title</title>
 </head>
 <body>
-$END$
+<h1>Tính chỉ số cân nặng</h1>
+
+Nhập cân nặng: (kg):
+<input type="text" id="txtWeight" name="weight" value="" placeholder="vd: 65kg"/><br><br>
+Nhập chiều cao: (m)
+<input type="text" id="txtHeight" name="height" value="" placeholder="vd: 1.50"/><br><br>
+
+<input type="button" id="btnKiemTra" value="KiemTra" onclick="kiemTra();"/>
+<script>
+    function kiemTra() {
+        let weight = document.getElementById("txtWeight").value;
+        let height = document.getElementById("txtHeight").value;
+        let bmi = weight / (height ^ 2);
+        if (bmi < 18.5) {
+            document.write("BMI:"+ bmi + " (Gầy)");
+        } else if (bmi < 25.0) {
+            document.write("BMI" + bmi + " (Bình Thường)");
+        } else if (bmi < 30.0) {
+            document.write("BMI" + bmi + " (Thừa Cân)");
+        } else {
+            document.write("BMI" + bmi + " (Béo Phì)");
+        }
+    }
+
+</script>
 </body>
 </html>

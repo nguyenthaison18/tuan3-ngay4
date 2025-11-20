@@ -1,10 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Title</title>
 </head>
 <body>
-$END$
+<form>
+<h1>Hình ảnh bóng chuyền</h1>
+    <img id="img1" src="https://i.pinimg.com/474x/75/a4/6e/75a46e77c690993ff748093d4365cbd1.jpg" width="30%">
+    <p>Click để di chuyển quả bóng</p>
+    <!--onclick="moveRight(); Gán sự kiện vào input -->
+    <input type="button" value="Click Me" onclick="moveRight();"/>
+</form>
+<script>
+    //let imgObj = null; Biến để lưu ảnh
+    let imgObj = null;
+    //imgObj = document.getElementById('img1'); Nhận đối tượng DOM và gán giá trị cho biến imgObj
+    imgObj = document.getElementById('img1');
+    //init() { Khởi tạo imgObj mà ta đặt vị trí thuộc tính còn lại
+    function init() {
+        imgObj = document.getElementById('img1');
+        imgObj.style.position = 'relative';
+        imgObj.style.left = '0px';
+    }
+    // function moveRight() { Tạo để tăngg khoảng cách trái 10px
+    function moveRight() {
+        imgObj.style.left = parseInt(imgObj.style.left) + 10 + "px";
+    }
+    // window.onload = init; Khi trình duyệt được tải lần đầu
+    window.onload = init;
+</script>
 </body>
 </html>
